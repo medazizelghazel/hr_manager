@@ -1,0 +1,54 @@
+<div class="emp-page">
+  <div class="head">
+    <div>
+      <h2 class="title">My Attendance History</h2>
+      <p class="subtitle">Review your monthly attendance records</p>
+    </div>
+
+    <a routerLink="/employee" class="btn-secondary">Back</a>
+  </div>
+
+  <div class="toolbar">
+    <label class="field">
+      <span>Month</span>
+      <input type="month" [(ngModel)]="month" />
+    </label>
+
+    <button class="btn-primary" (click)="load()">Load</button>
+  </div>
+
+  <div *ngIf="loading" class="state">Loading...</div>
+  <div *ngIf="error" class="state error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && rows.length === 0" class="empty-card">
+    No records for this month.
+  </div>
+
+  <div *ngIf="!loading && !error && rows.length > 0" class="table-card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th class="col-status">Status</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let r of rows">
+          <td class="mono">{{ r.date }}</td>
+
+          <td>
+            <span class="badge" [class.present]="r.status === 'PRESENT'" [class.absent]="r.status === 'ABSENT'">
+              {{ r.status }}
+            </span>
+          </td>
+
+          <td class="mono">{{ r.check_in || '-' }}</td>
+          <td class="mono">{{ r.check_out || '-' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

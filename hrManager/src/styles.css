@@ -1,0 +1,19 @@
+/* You can add global styles to this file, and also import other style files */
+:root{
+  --brand: #66B63A;
+  --brand-dark: #2E7D32;
+
+  --text: #1F1F1F;
+  --muted: #6B7280;
+
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --border: #E5E7EB;
+
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+  --success: #22C55E;
+
+  --radius: 12px;
+}

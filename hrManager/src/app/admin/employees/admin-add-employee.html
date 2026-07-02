@@ -1,0 +1,96 @@
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    
+
+    <nav class="nav">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+        Dashboard
+      </a>
+
+      <a routerLink="/admin/employees" routerLinkActive="active" class="nav-item">
+        Employees
+      </a>
+
+      <a routerLink="/admin/employees/add" routerLinkActive="active" class="nav-item">
+        Add Employee
+      </a>
+
+      <a routerLink="/admin/attendance" routerLinkActive="active" class="nav-item">
+        Attendance
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="hint">Create employee account + profile.</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2 class="page-title">Add Employee</h2>
+        <p class="page-subtitle">Create a new employee (user + profile)</p>
+      </div>
+
+      <div class="topbar-right">
+        <a routerLink="/admin/employees" class="link-btn">Back to list</a>
+      </div>
+    </header>
+
+    <section class="content">
+      <div *ngIf="error" class="state error">{{ error }}</div>
+
+      <div class="form-card">
+        <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+          <div class="grid">
+            <label class="field">
+              <span>First name</span>
+              <input placeholder="First name" formControlName="first_name" />
+              <small *ngIf="form.get('first_name')?.touched && form.get('first_name')?.invalid" class="hint-error">
+                First name required (min 2)
+              </small>
+            </label>
+
+            <label class="field">
+              <span>Last name</span>
+              <input placeholder="Last name" formControlName="last_name" />
+              <small *ngIf="form.get('last_name')?.touched && form.get('last_name')?.invalid" class="hint-error">
+                Last name required (min 2)
+              </small>
+            </label>
+
+            <label class="field">
+              <span>Phone</span>
+              <input placeholder="Phone" formControlName="phone" />
+            </label>
+
+            <label class="field">
+              <span>Username</span>
+              <input placeholder="Username" formControlName="username" />
+            </label>
+
+            <label class="field">
+              <span>Email</span>
+              <input placeholder="Email" formControlName="email" />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input placeholder="Password" type="password" formControlName="password" />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" type="submit" [disabled]="loading || form.invalid">
+              {{ loading ? 'Creating...' : 'Create Employee' }}
+            </button>
+
+            <a routerLink="/admin/employees" class="btn-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,18 @@
+<!-- TOPBAR (global) -->
+<header class="app-topbar" *ngIf="authService.isLoggedIn()">
+  <div class="app-left">
+    <img src="logo.png" alt="NeoWay" class="app-logo" />
+    <div class="app-title">
+      <div class="name">HR Manager</div>
+      <div class="sub">NeoWay</div>
+    </div>
+  </div>
+
+  <div class="app-right">
+    <span class="role-badge">{{ authService.getRole() }}</span>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+<!-- ROUTER CONTENT -->
+<router-outlet></router-outlet>

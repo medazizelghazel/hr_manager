@@ -1,0 +1,81 @@
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    
+
+    <nav class="nav">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+        Dashboard
+      </a>
+
+      <a routerLink="/admin/employees" routerLinkActive="active" class="nav-item">
+        Employees
+      </a>
+
+      <a routerLink="/admin/employees/add" routerLinkActive="active" class="nav-item">
+        Add Employee
+      </a>
+
+      <a routerLink="/admin/attendance" routerLinkActive="active" class="nav-item">
+        Attendance
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="hint">Manage employee accounts safely.</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2 class="page-title">Employees</h2>
+        <p class="page-subtitle">Manage employee accounts and profiles</p>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn-primary" (click)="goAdd()">+ Add Employee</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div *ngIf="loading" class="state">Loading...</div>
+      <div *ngIf="error" class="state error">{{ error }}</div>
+
+      <div *ngIf="!loading && !error" class="table-card">
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="col-id">ID</th>
+              <th>First</th>
+              <th>Last</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Username</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let e of employees">
+              <td class="mono">{{ e.id }}</td>
+              <td>{{ e.first_name }}</td>
+              <td>{{ e.last_name }}</td>
+              <td class="mono">{{ e.phone }}</td>
+              <td class="mono">{{ e.email }}</td>
+              <td class="mono">{{ e.username }}</td>
+              <td class="actions">
+                <button class="btn-danger" (click)="remove(e)">Delete</button>
+              </td>
+            </tr>
+
+            <tr *ngIf="employees.length === 0">
+              <td colspan="7" class="empty">No employees found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>

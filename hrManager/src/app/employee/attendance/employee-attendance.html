@@ -1,0 +1,74 @@
+<div class="emp-page">
+  <div class="head">
+    <div>
+      <h2 class="title">My Attendance (Today)</h2>
+      <p class="subtitle">Check-in / Check-out and view today status</p>
+    </div>
+
+    <a routerLink="/employee" class="btn-secondary">Back</a>
+  </div>
+
+  <div *ngIf="loading" class="state">Loading...</div>
+  <div *ngIf="error" class="state error">{{ error }}</div>
+
+  <div *ngIf="info && !loading" class="grid">
+    <!-- Status card -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="label">Date</div>
+          <div class="value mono">{{ info.date }}</div>
+        </div>
+
+        <span class="badge" [class.present]="info.status === 'PRESENT'" [class.absent]="info.status === 'ABSENT'">
+          {{ info.status }}
+        </span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="info-line">
+        <span class="label">Info</span>
+        <span class="muted">{{ statusText }}</span>
+      </div>
+
+      <div class="times">
+        <div class="time-box">
+          <div class="label">Check-in</div>
+          <div class="value mono">{{ info.check_in || '-' }}</div>
+        </div>
+
+        <div class="time-box">
+          <div class="label">Check-out</div>
+          <div class="value mono">{{ info.check_out || '-' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions card -->
+    <div class="card">
+      <div class="card-title">Actions</div>
+      <p class="muted small">
+        Check-in first, then check-out. Buttons are disabled automatically.
+      </p>
+
+      <div class="actions">
+        <button class="btn-primary" (click)="doCheckIn()" [disabled]="!canCheckIn || actionLoading">
+          {{ actionLoading ? '...' : 'Check-in' }}
+        </button>
+
+        <button class="btn-secondary" (click)="doCheckOut()" [disabled]="!canCheckOut || actionLoading">
+          {{ actionLoading ? '...' : 'Check-out' }}
+        </button>
+
+        <button class="btn-ghost" (click)="load()" [disabled]="actionLoading">
+          Refresh
+        </button>
+      </div>
+
+      <div class="note" *ngIf="info.check_in && info.check_out">
+        ✅ Done for today. Great job!
+      </div>
+    </div>
+  </div>
+</div>

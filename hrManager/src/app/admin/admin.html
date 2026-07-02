@@ -1,0 +1,116 @@
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    
+
+    <nav class="nav">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item">
+        Dashboard
+      </a>
+
+      <a routerLink="/admin/employees" routerLinkActive="active" class="nav-item">
+        Employees
+      </a>
+
+      <a routerLink="/admin/employees/add" routerLinkActive="active" class="nav-item">
+        Add Employee
+      </a>
+
+      <a routerLink="/admin/attendance" routerLinkActive="active" class="nav-item">
+        Attendance
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="hint">Tip: use search & filters in Attendance.</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2 class="page-title">Dashboard</h2>
+        <p class="page-subtitle">Overview of today’s workforce</p>
+      </div>
+
+      <div class="topbar-right">
+        <span class="badge">ADMIN</span>
+      </div>
+    </header>
+
+    <section class="content">
+      <div *ngIf="loading" class="state">Loading data...</div>
+      <div *ngIf="error" class="state error">{{ error }}</div>
+
+      <div *ngIf="stats && !loading && !error" class="cards">
+        <div class="card">
+          <div class="card-label">Total Employees</div>
+          <div class="card-value">{{ stats.totalEmployees }}</div>
+          <div class="card-foot">Registered in system</div>
+        </div>
+
+        <div class="card success">
+          <div class="card-label">Present Today</div>
+          <div class="card-value">{{ stats.presentToday }}</div>
+          <div class="card-foot">Checked in</div>
+        </div>
+
+        <div class="card danger">
+          <div class="card-label">Absent Today</div>
+          <div class="card-value">{{ stats.absentToday }}</div>
+          <div class="card-foot">Not checked in</div>
+        </div>
+      </div>
+
+      <!-- ✅ Graph + Insights -->
+      <div *ngIf="stats && analytics && !loading && !error" class="grid2">
+        <!-- 7 days graph -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Attendance (Last 7 Days)</div>
+              <div class="panel-sub">Present check-ins per day</div>
+            </div>
+          </div>
+
+          <div class="bars">
+            <div class="bar-item" *ngFor="let d of analytics.last7Days">
+              <div class="bar" [style.height]="barHeight(d.present)"></div>
+              <div class="bar-label">{{ dayLabel(d.date) }}</div>
+              <div class="bar-mini">{{ d.present }}</div>
+            </div>
+          </div>
+
+          <div class="legend">
+            Bar height = % of total employees ({{ stats.totalEmployees }})
+          </div>
+        </div>
+
+        <!-- Top absences -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Top Absences (30 Days)</div>
+              <div class="panel-sub">Highest missing count</div>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="row" *ngFor="let p of analytics.topAbsences">
+              <div class="who">
+                <div class="name">{{ p.first_name }} {{ p.last_name }}</div>
+                <div class="meta">ID: {{ p.id }}</div>
+              </div>
+              <div class="pill">{{ p.absent_count || 0 }}</div>
+            </div>
+          </div>
+
+          <div class="legend">
+            Based on last 30 days data
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
